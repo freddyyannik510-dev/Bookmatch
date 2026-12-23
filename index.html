@@ -318,7 +318,7 @@ document.addEventListener('click',e=>{
  }
 });
 document.addEventListener('submit',e=>{
- const f=e.target;if(!['searchForm','bookForm','profileForm','chatForm','clubForm','reportForm'].includes(f.id))return;e.preventDefault();
+ const f=e.target;if(!['searchForm','bookForm','profileForm','chatForm','clubForm','reportForm','diaryForm','goalForm'].includes(f.id))return;e.preventDefault();
  if(f.id==='searchForm'){const val=document.getElementById('globalSearch').value.trim();genre='Todos';collection='todos';resetRemote();go('explorar',{query:val});if(val)onlineSearch();return}
  if(f.id==='bookForm'){let b=byId(f.dataset.id),status=document.getElementById('bookStatus').value,chapter=Number(document.getElementById('bookChapter').value),rawTotal=document.getElementById('bookTotal').value,total=rawTotal?Number(rawTotal):null;if(!b||!Number.isInteger(chapter)||chapter<0||chapter>2000||(total!==null&&(!Number.isInteger(total)||total<1||total>2000||chapter>total))){toast('Confira o capítulo lido e o total da edição.');return}chapter=status==='lido'?(total||chapter):status==='quero'?0:chapter;rememberBook(b);state.shelf[b.id]={status,chapter,total};closeModal();update();toast('Sua estante foi atualizada.');return}
  if(f.id==='goalForm'){const n=Number(document.getElementById('diaryGoal').value);if(!Number.isInteger(n)||n<1||n>100){toast('Defina uma meta entre 1 e 100 livros.');return}state.diary.goal=n;update();toast('Meta mensal atualizada.');return}

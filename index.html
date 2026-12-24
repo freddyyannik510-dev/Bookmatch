@@ -52,6 +52,7 @@ main{min-width:0;padding:24px 38px 56px;max-width:1510px;width:100%;margin:0 aut
 }
 @media(max-width:355px){.mobile-nav button{padding:7px 10px;min-width:65px}.mobile-nav .icon{width:17px;height:17px}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="layout">
@@ -73,6 +74,15 @@ main{min-width:0;padding:24px 38px 56px;max-width:1510px;width:100%;margin:0 aut
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script>
 'use strict';
+// Conexão com o Supabase - BookMatch
+const SUPABASE_URL = 'https://mirqkgmjsbjxzsxeqebo.supabase.co';
+
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Dzt5zk7RQOHDboP_y4TCZg_dRsgvWSO';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY 
+);
 const icons={
  book:'<path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2Z"/><path d="M12 6v15"/>',
  home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',

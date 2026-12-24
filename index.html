@@ -82,7 +82,27 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Dzt5zk7RQOHDboP_y4TCZg_dRsgvWSO
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY 
-);
+// Teste temporário da conexão
+(async () => {
+  const status = document.querySelector('.demo-label');
+
+  try {
+    const resposta = await fetch(
+      `${SUPABASE_URL}/rest/v1/`,
+      {
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY
+        }
+      }
+    );
+
+    status.textContent = resposta.ok
+      ? 'Supabase conectado!'
+      : `Servidor respondeu: ${resposta.status}`;
+  } catch (erro) {
+    status.textContent = 'Erro de conexão com Supabase';
+  }
+})();
 const icons={
  book:'<path d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2Z"/><path d="M12 6v15"/>',
  home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
